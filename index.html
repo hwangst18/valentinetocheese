@@ -13,11 +13,8 @@
             padding: 0;
             font-family: 'Quicksand', sans-serif;
             background: linear-gradient(135deg, #ffe6e6 0%, #ffb3c6 100%);
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            min-height: 100vh; /* Giúp trang web có thể kéo dài xuống */
+            overflow-x: hidden; /* Cho phép lướt dọc, ẩn lướt ngang */
             color: #5a001a;
         }
 
@@ -28,6 +25,10 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
+            min-height: 100vh; 
+            padding: 20px;
+            box-sizing: border-box;
         }
 
         /* Khung video lấp lánh */
@@ -74,22 +75,27 @@
             display: none; /* Ẩn lúc đầu */
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start; /* Nội dung bắt đầu từ trên xuống để không bị cắt chữ */
             width: 100%;
-            height: 100%;
+            min-height: 100vh;
             z-index: 10;
+            padding: 50px 20px; /* Tạo khoảng trống ở trên và dưới để lướt thoải mái */
+            box-sizing: border-box;
         }
 
         .card {
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(10px);
-            padding: 40px;
+            padding: 40px 20px; /* Căn chỉnh lại lề cho hợp với màn hình điện thoại */
             border-radius: 30px;
             box-shadow: 0 15px 35px rgba(255, 77, 109, 0.3);
             text-align: center;
             max-width: 500px;
+            width: 100%;
+            box-sizing: border-box;
             border: 2px solid #ffb3c6;
             animation: slideUp 1s forwards;
+            margin: auto; /* Tự động căn giữa */
         }
 
         /* Khung ảnh người yêu */
@@ -122,6 +128,14 @@
             font-size: 2.8rem;
             color: #c9184a;
             margin: 0 0 10px 0;
+            /* Thêm hiệu ứng phát sáng nhấp nháy cho chữ */
+            animation: textGlow 1.5s ease-in-out infinite alternate;
+        }
+
+        .heart-icon {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            animation: pulse 1.5s infinite;
         }
 
         h2 {
@@ -136,17 +150,28 @@
             font-size: 1.1rem;
             color: #590d22;
             margin-bottom: 20px;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         .details {
             background: #fff0f3;
-            padding: 15px;
+            padding: 20px 15px;
             border-radius: 15px;
             border: 1px dashed #ff4d6d;
             font-weight: 600;
             color: #800f2f;
-            line-height: 1.6;
+            line-height: 1.8;
+            text-align: left; /* Căn trái cho phần địa chỉ dễ nhìn hơn */
+        }
+
+        .details p {
+            margin: 5px 0;
+            text-align: center;
+        }
+        
+        .details .intro {
+            text-align: center;
+            margin-bottom: 15px;
         }
 
         .highlight {
@@ -160,10 +185,20 @@
             to { box-shadow: 0 0 20px #ff8fa3, 0 0 30px #ff8fa3; }
         }
 
+        /* Hiệu ứng phát sáng cho chữ H1 */
+        @keyframes textGlow {
+            from { 
+                text-shadow: 0 0 5px #fff, 0 0 10px #ffb3c6, 0 0 15px #ffb3c6; 
+            }
+            to { 
+                text-shadow: 0 0 10px #fff, 0 0 20px #ff4d6d, 0 0 30px #c9184a; 
+            }
+        }
+
         @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 8, 68, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(255, 8, 68, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 8, 68, 0); }
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
         }
 
         @keyframes fadeIn {
@@ -176,7 +211,7 @@
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* Trái tim bay */
+        /* Trái tim và Lời chúc bay */
         .heart {
             position: absolute;
             bottom: -50px;
@@ -211,20 +246,20 @@
                 <img src="anh_pho_mai.jpg" alt="Phô Mai Xinh Đẹp">
             </div>
             
-            <h1>Gửi Hoàng Hà Chi ❤️</h1>
+            <h1>Gửi Hoàng Hà Chi</h1>
+            <div class="heart-icon">❤️</div>
             <h2>(Cục Phô Mai tan chảy của anh)</h2>
             
             <div class="thinh">
-                "Thế giới có 8 tỷ người, nhưng anh chỉ say ánh mắt của một mình Phô Mai. <br>
+                "Thế giới có 8 tỷ người, nhưng anh chỉ say ánh mắt của một mình Phô Mai. <br><br>
                 Chúc mừng sinh nhật công chúa của anh! Ngày em sinh ra trùng với ngày lễ Tình nhân, chắc chắn vì thượng đế muốn cử một thiên thần tình yêu xuống để sưởi ấm trái tim anh."
             </div>
             
             <div class="details">
-                Nhân dịp đặc biệt 2-trong-1 này, xin mời cô công chúa trong lòng anh đến dự bữa tối lãng mạn:<br><br>
-                📍 <strong>Địa điểm:</strong> <span class="highlight">La Grupa Steak House</span><br>
-                🏠 <strong>Địa chỉ:</strong> 148 Trung Liệt - Đống Đa - Hà Nội<br>
-                ⏰ <strong>Thời gian:</strong> 18:00 - 20:00 | Hôm nay<br><br>
-                <em>Ăn mặc thật xinh đẹp và đợi anh qua đón nhé! Lớp Diu ❤️</em>
+                <div class="intro">Nhân dịp đặc biệt 2-trong-1 này, xin mời cô công chúa trong lòng anh đến dự bữa tối lãng mạn:</div>
+                <p>📍 <strong>Địa điểm:</strong> <span class="highlight">La Grupa Steak House</span></p>
+                <p>🏠 <strong>Địa chỉ:</strong> 148 Trung Liệt - Đống Đa - Hà Nội</p>
+                <p>⏰ <strong>Thời gian:</strong> 18:00 - 20:00 | Hôm nay</p>
             </div>
         </div>
     </div>
@@ -256,8 +291,8 @@
             page1.style.display = 'none';
             page2.style.display = 'flex';
             
-            // Bật nhạc
-            bgMusic.play();
+            // Bật nhạc (Nếu trình duyệt cho phép)
+            bgMusic.play().catch(error => console.log("Trình duyệt chặn tự động phát nhạc."));
             
             // Bắt đầu tạo trái tim bay
             setInterval(createHeart, 300);
