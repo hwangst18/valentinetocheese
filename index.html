@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư mời đặc biệt dành cho Phô Mai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS: Cài đặt chung và màu sắc chủ đạo (Đỏ, Hồng) */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffb3c6 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #5a001a;
+        }
+
+        /* --- TRANG 1: VIDEO --- */
+        #page1 {
+            text-align: center;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Khung video lấp lánh */
+        .video-container {
+            border: 8px solid #fff;
+            border-radius: 20px;
+            box-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff4d6d;
+            overflow: hidden;
+            background: #000;
+            animation: glow 2s infinite alternate;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 12px;
+        }
+
+        /* Nút bấm hiệu ứng nhịp tim */
+        #nextBtn {
+            display: none; /* Ẩn cho đến khi hết video */
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(45deg, #ff0844 0%, #ffb199 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 8, 68, 0.4);
+            animation: pulse 1.5s infinite, fadeIn 1.5s forwards;
+            transition: transform 0.3s;
+        }
+
+        #nextBtn:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- TRANG 2: THIỆP MỜI --- */
+        #page2 {
+            display: none; /* Ẩn lúc đầu */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.3);
+            text-align: center;
+            max-width: 500px;
+            border: 2px solid #ffb3c6;
+            animation: slideUp 1s forwards;
+        }
+
+        /* Khung ảnh người yêu */
+        .photo-frame {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #ff4d6d;
+            padding: 5px;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 15px #ffb3c6;
+            overflow: hidden;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: transform 0.5s;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Nội dung thiệp */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #c9184a;
+            margin: 0 0 10px 0;
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #ff4d6d;
+            margin: 0 0 20px 0;
+        }
+
+        .thinh {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #590d22;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .details {
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px dashed #ff4d6d;
+            font-weight: 600;
+            color: #800f2f;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #c9184a;
+            font-size: 1.1rem;
+        }
+
+        /* --- HIỆU ỨNG (ANIMATIONS) --- */
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d; }
+            to { box-shadow: 0 0 20px #ff8fa3, 0 0 30px #ff8fa3; }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 8, 68, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 8, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 8, 68, 0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Trái tim bay */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: #ff4d6d;
+            font-size: 24px;
+            animation: flyUp 5s linear infinite;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1">
+        <div class="video-container">
+            <video id="myVideo" controls autoplay muted>
+                <source src="video_cua_ban.mp4" type="video/mp4">
+                Trình duyệt của bạn không hỗ trợ video.
+            </video>
+        </div>
+        <button id="nextBtn">💕 Lời mời chính thức từ Min Hwang dành cho Phô Mai (bấm vào đây) 💕</button>
+    </div>
+
+    <div id="page2">
+        <div class="card">
+            <div class="photo-frame">
+                <img src="anh_pho_mai.jpg" alt="Phô Mai Xinh Đẹp">
+            </div>
+            
+            <h1>Gửi Hoàng Hà Chi ❤️</h1>
+            <h2>(Cục Phô Mai tan chảy của anh)</h2>
+            
+            <div class="thinh">
+                "Thế giới có 8 tỷ người, nhưng anh chỉ say ánh mắt của một mình Phô Mai. <br>
+                Chúc mừng sinh nhật công chúa của anh! Ngày em sinh ra trùng với ngày lễ Tình nhân, chắc chắn vì thượng đế muốn cử một thiên thần tình yêu xuống để sưởi ấm trái tim anh."
+            </div>
+            
+            <div class="details">
+                Nhân dịp đặc biệt 2-trong-1 này, xin mời cô công chúa trong lòng anh đến dự bữa tối lãng mạn:<br><br>
+                📍 <strong>Địa điểm:</strong> <span class="highlight">La Grupa Steak House</span><br>
+                🏠 <strong>Địa chỉ:</strong> 148 Trung Liệt - Đống Đa - Hà Nội<br>
+                ⏰ <strong>Thời gian:</strong> 18:00 - 20:00 | Hôm nay<br><br>
+                <em>Ăn mặc thật xinh đẹp và đợi anh qua đón nhé! Lớp Diu ❤️</em>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" src="nhac_nen.mp3" loop></audio>
+
+    <script>
+        const video = document.getElementById('myVideo');
+        const nextBtn = document.getElementById('nextBtn');
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const bgMusic = document.getElementById('bgMusic');
+
+        // Khi video kết thúc, hiện nút bấm
+        video.onended = function() {
+            nextBtn.style.display = 'block';
+        };
+
+        // Nếu video lỗi hoặc không chạy được, sau 5 giây vẫn tự hiện nút để dự phòng
+        setTimeout(() => {
+            if(nextBtn.style.display !== 'block') {
+                nextBtn.style.display = 'block';
+            }
+        }, 5000);
+
+        // Xử lý khi bấm nút
+        nextBtn.onclick = function() {
+            // Ẩn trang 1, Hiện trang 2
+            page1.style.display = 'none';
+            page2.style.display = 'flex';
+            
+            // Bật nhạc
+            bgMusic.play();
+            
+            // Bắt đầu tạo trái tim bay
+            setInterval(createHeart, 300);
+        };
+
+        // Hàm tạo trái tim bay ngẫu nhiên
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            // Thay đổi icon trái tim và bánh sinh nhật ngẫu nhiên
+            heart.innerHTML = Math.random() > 0.3 ? '❤️' : '🎂'; 
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(heart);
+            
+            // Xóa trái tim sau khi bay xong để khỏi nặng máy
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
